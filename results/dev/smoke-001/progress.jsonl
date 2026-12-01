@@ -1,0 +1,12 @@
+{"event": "start", "job": "train-dfPO-s0", "at": "2026-12-01T00:49:12+0530"}
+{"event": "end", "job": "train-dfPO-s0", "returncode": 0, "timed_out": false, "seconds": 9.114, "summary": {"env_steps": 29440, "grad_steps": 706, "stage_losses": [5.003984183073044, 0.9628684577487764, 0.76106542755257, 0.6895634920700736, 0.6320820897817612, 0.6093228030204773, 0.5633552475617483, 0.601141061101641, 0.5205589943918688, 0.5336879337987592, 0.45119170006364584, 0.4620243109324399, 0.4427593333380563, 0.47847357875592, 0.4812471988873604, 0.4196786567932222, 0.45127662773742233, 0.38793524271912044, 0.40824507642537355, 0.4008575502038002, 0.3606766968403222], "memory_size": 6784, "task": "grid", "seed": 0, "iters_scale": 0.002, "seconds": 6.86}}
+{"event": "start", "job": "train-S-TRPO-s0", "at": "2026-12-01T00:49:21+0530"}
+{"event": "end", "job": "train-S-TRPO-s0", "returncode": 0, "timed_out": false, "seconds": 3.808, "summary": {"env_steps": 2048, "gamma": 0.99, "env_name": "naive_grid", "method": "TRPO", "task": "grid", "naive": true, "seed": 0, "steps": 300, "seconds": 1.52}}
+{"event": "start", "job": "train-DDPG-s0", "at": "2026-12-01T00:49:25+0530"}
+{"event": "end", "job": "train-DDPG-s0", "returncode": 0, "timed_out": false, "seconds": 3.906, "summary": {"env_steps": 300, "gamma": 0.81, "env_name": "grid", "method": "DDPG", "task": "grid", "naive": false, "seed": 0, "steps": 300, "seconds": 1.6}}
+{"event": "start", "job": "eval-dfPO-s0", "at": "2026-12-01T00:49:29+0530"}
+{"event": "end", "job": "eval-dfPO-s0", "returncode": 0, "timed_out": false, "seconds": 5.399, "summary": {"rows": 800, "variants": ["paper", "env_clip", "proj_clip", "rate0"], "seconds": 3.11}}
+{"event": "start", "job": "eval-S-TRPO-s0", "at": "2026-12-01T00:49:34+0530"}
+{"event": "end", "job": "eval-S-TRPO-s0", "returncode": 0, "timed_out": false, "seconds": 4.851, "summary": {"rows": 400, "variants": ["default", "deterministic"], "seconds": 2.59}}
+{"event": "start", "job": "eval-DDPG-s0", "at": "2026-12-01T00:49:39+0530"}
+{"event": "end", "job": "eval-DDPG-s0", "returncode": 0, "timed_out": false, "seconds": 4.633, "summary": {"rows": 400, "variants": ["default", "deterministic"], "seconds": 2.39}}

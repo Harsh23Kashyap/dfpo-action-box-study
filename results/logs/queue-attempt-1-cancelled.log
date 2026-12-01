@@ -1,0 +1,2 @@
+queued 2026-12-01T00:51:23+0530
+cancelled while queued at 2026-12-01T00:54:11+0530: it inherited the shell environment; re-queued with env -i and no network

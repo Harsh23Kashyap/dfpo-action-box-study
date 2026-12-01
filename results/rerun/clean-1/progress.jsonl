@@ -1,0 +1,60 @@
+{"event": "start", "job": "train-dfPO-s10", "at": "2026-12-01T02:54:29+0530"}
+{"event": "start", "job": "train-dfPO-s11", "at": "2026-12-01T02:54:29+0530"}
+{"event": "start", "job": "train-dfPO-s12", "at": "2026-12-01T02:54:29+0530"}
+{"event": "start", "job": "train-dfPO-s13", "at": "2026-12-01T02:54:29+0530"}
+{"event": "end", "job": "train-dfPO-s12", "returncode": 0, "timed_out": false, "seconds": 420.007, "summary": {"env_steps": 29440, "grad_steps": 357184, "stage_losses": [0.07605442427247763, 0.059931186370196794, 0.049224471858028924, 0.043206530474461026, 0.0381500960910384, 0.0374305652087571, 0.03545575655051576, 0.03357574241593926, 0.03261341520750153, 0.03365044140849546, 0.03321378271613263, 0.03446609788773416, 0.03397270154341954, 0.03414814414493629, 0.032827655573440105, 0.05937690146443384, 0.09085343623373761, 0.10464298473199729, 0.104739245742765, 0.10684869751924482, 0.1090293197065466], "memory_size": 6784, "task": "grid", "seed": 12, "iters_scale": 1.0, "seconds": 413.05}}
+{"event": "start", "job": "eval-dfPO-s12", "at": "2026-12-01T03:01:29+0530"}
+{"event": "end", "job": "train-dfPO-s11", "returncode": 0, "timed_out": false, "seconds": 421.079, "summary": {"env_steps": 29440, "grad_steps": 357184, "stage_losses": [0.08007583695352077, 0.06067683411921774, 0.04976138760578605, 0.04304846106760034, 0.038554966351663264, 0.034862019050422084, 0.03628091679913784, 0.03211053580662037, 0.032623698777822126, 0.03141009566870432, 0.03196225980340644, 0.03347615591276879, 0.0349372474845739, 0.035795624066803304, 0.0361064359025646, 0.06620993576787974, 0.08298892345377076, 0.08969969149730957, 0.09439286672251931, 0.10342191973719327, 0.10534130406692191], "memory_size": 6784, "task": "grid", "seed": 11, "iters_scale": 1.0, "seconds": 415.18}}
+{"event": "start", "job": "eval-dfPO-s11", "at": "2026-12-01T03:01:30+0530"}
+{"event": "end", "job": "train-dfPO-s13", "returncode": 0, "timed_out": false, "seconds": 423.683, "summary": {"env_steps": 29440, "grad_steps": 357184, "stage_losses": [0.07927064073085785, 0.06053424883740289, 0.04686297364651211, 0.04502226442482217, 0.04109446176686732, 0.03576114504263704, 0.035723468582354374, 0.03277400905303072, 0.032214945585899234, 0.030738807926496577, 0.031541513071865694, 0.031191987148266903, 0.03254632620357275, 0.03273101328047507, 0.032367491335334536, 0.06428949688535053, 0.08030990658702378, 0.0859636338876258, 0.09460063101311263, 0.0993081127664588, 0.09788317724553534], "memory_size": 6784, "task": "grid", "seed": 13, "iters_scale": 1.0, "seconds": 417.9}}
+{"event": "start", "job": "eval-dfPO-s13", "at": "2026-12-01T03:01:32+0530"}
+{"event": "end", "job": "train-dfPO-s10", "returncode": 0, "timed_out": false, "seconds": 424.047, "summary": {"env_steps": 29440, "grad_steps": 357184, "stage_losses": [0.0770195718422532, 0.06331516628322147, 0.05055656055609385, 0.04552807597251662, 0.038671443929818375, 0.035704115546085005, 0.03342977411600191, 0.03321803224937349, 0.03206122723079364, 0.030566600717790028, 0.03082000616204162, 0.030793359867663423, 0.03102313752946536, 0.031144635063526133, 0.03152554867074817, 0.06189582271812236, 0.0810820254312399, 0.09509544326463815, 0.10619700932081952, 0.10100407650751526, 0.1031384021223499], "memory_size": 6784, "task": "grid", "seed": 10, "iters_scale": 1.0, "seconds": 418.29}}
+{"event": "start", "job": "eval-dfPO-s10", "at": "2026-12-01T03:01:33+0530"}
+{"event": "end", "job": "eval-dfPO-s12", "returncode": 0, "timed_out": false, "seconds": 41.747, "summary": {"rows": 8000, "variants": ["paper", "env_clip", "proj_clip", "rate0"], "seconds": 36.45}}
+{"event": "start", "job": "train-dfPO-s14", "at": "2026-12-01T03:02:10+0530"}
+{"event": "end", "job": "eval-dfPO-s11", "returncode": 0, "timed_out": false, "seconds": 41.598, "summary": {"rows": 8000, "variants": ["paper", "env_clip", "proj_clip", "rate0"], "seconds": 36.62}}
+{"event": "start", "job": "train-S-TRPO-s10", "at": "2026-12-01T03:02:11+0530"}
+{"event": "end", "job": "eval-dfPO-s13", "returncode": 0, "timed_out": false, "seconds": 41.907, "summary": {"rows": 8000, "variants": ["paper", "env_clip", "proj_clip", "rate0"], "seconds": 36.87}}
+{"event": "start", "job": "train-S-TRPO-s11", "at": "2026-12-01T03:02:14+0530"}
+{"event": "end", "job": "eval-dfPO-s10", "returncode": 0, "timed_out": false, "seconds": 41.793, "summary": {"rows": 8000, "variants": ["paper", "env_clip", "proj_clip", "rate0"], "seconds": 36.76}}
+{"event": "start", "job": "train-S-TRPO-s12", "at": "2026-12-01T03:02:15+0530"}
+{"event": "end", "job": "train-S-TRPO-s10", "returncode": 0, "timed_out": false, "seconds": 43.129, "summary": {"env_steps": 100352, "gamma": 0.99, "env_name": "naive_grid", "method": "TRPO", "task": "grid", "naive": true, "seed": 10, "steps": 100000, "seconds": 37.85}}
+{"event": "start", "job": "eval-S-TRPO-s10", "at": "2026-12-01T03:02:55+0530"}
+{"event": "end", "job": "train-S-TRPO-s12", "returncode": 0, "timed_out": false, "seconds": 43.301, "summary": {"env_steps": 100352, "gamma": 0.99, "env_name": "naive_grid", "method": "TRPO", "task": "grid", "naive": true, "seed": 12, "steps": 100000, "seconds": 37.91}}
+{"event": "start", "job": "eval-S-TRPO-s12", "at": "2026-12-01T03:02:58+0530"}
+{"event": "end", "job": "train-S-TRPO-s11", "returncode": 0, "timed_out": false, "seconds": 43.831, "summary": {"env_steps": 100352, "gamma": 0.99, "env_name": "naive_grid", "method": "TRPO", "task": "grid", "naive": true, "seed": 11, "steps": 100000, "seconds": 38.38}}
+{"event": "start", "job": "eval-S-TRPO-s11", "at": "2026-12-01T03:02:58+0530"}
+{"event": "end", "job": "eval-S-TRPO-s10", "returncode": 0, "timed_out": false, "seconds": 29.147, "summary": {"rows": 4000, "variants": ["default", "deterministic"], "seconds": 23.21}}
+{"event": "start", "job": "train-S-TRPO-s13", "at": "2026-12-01T03:03:24+0530"}
+{"event": "end", "job": "eval-S-TRPO-s12", "returncode": 0, "timed_out": false, "seconds": 28.624, "summary": {"rows": 4000, "variants": ["default", "deterministic"], "seconds": 23.18}}
+{"event": "start", "job": "train-S-TRPO-s14", "at": "2026-12-01T03:03:26+0530"}
+{"event": "end", "job": "eval-S-TRPO-s11", "returncode": 0, "timed_out": false, "seconds": 28.495, "summary": {"rows": 4000, "variants": ["default", "deterministic"], "seconds": 23.1}}
+{"event": "start", "job": "train-S-TRPO-s15", "at": "2026-12-01T03:03:27+0530"}
+{"event": "end", "job": "train-S-TRPO-s13", "returncode": 0, "timed_out": false, "seconds": 41.931, "summary": {"env_steps": 100352, "gamma": 0.99, "env_name": "naive_grid", "method": "TRPO", "task": "grid", "naive": true, "seed": 13, "steps": 100000, "seconds": 36.61}}
+{"event": "start", "job": "eval-S-TRPO-s13", "at": "2026-12-01T03:04:06+0530"}
+{"event": "end", "job": "train-S-TRPO-s14", "returncode": 0, "timed_out": false, "seconds": 41.63, "summary": {"env_steps": 100352, "gamma": 0.99, "env_name": "naive_grid", "method": "TRPO", "task": "grid", "naive": true, "seed": 14, "steps": 100000, "seconds": 36.36}}
+{"event": "start", "job": "eval-S-TRPO-s14", "at": "2026-12-01T03:04:08+0530"}
+{"event": "end", "job": "train-S-TRPO-s15", "returncode": 0, "timed_out": false, "seconds": 42.043, "summary": {"env_steps": 100352, "gamma": 0.99, "env_name": "naive_grid", "method": "TRPO", "task": "grid", "naive": true, "seed": 15, "steps": 100000, "seconds": 36.78}}
+{"event": "start", "job": "eval-S-TRPO-s15", "at": "2026-12-01T03:04:09+0530"}
+{"event": "end", "job": "eval-S-TRPO-s13", "returncode": 0, "timed_out": false, "seconds": 29.482, "summary": {"rows": 4000, "variants": ["default", "deterministic"], "seconds": 23.89}}
+{"event": "start", "job": "train-S-TRPO-s16", "at": "2026-12-01T03:04:35+0530"}
+{"event": "end", "job": "eval-S-TRPO-s14", "returncode": 0, "timed_out": false, "seconds": 29.567, "summary": {"rows": 4000, "variants": ["default", "deterministic"], "seconds": 24.15}}
+{"event": "start", "job": "train-S-TRPO-s17", "at": "2026-12-01T03:04:38+0530"}
+{"event": "end", "job": "eval-S-TRPO-s15", "returncode": 0, "timed_out": false, "seconds": 29.533, "summary": {"rows": 4000, "variants": ["default", "deterministic"], "seconds": 24.26}}
+{"event": "start", "job": "train-S-TRPO-s18", "at": "2026-12-01T03:04:38+0530"}
+{"event": "end", "job": "train-S-TRPO-s16", "returncode": 0, "timed_out": false, "seconds": 44.505, "summary": {"env_steps": 100352, "gamma": 0.99, "env_name": "naive_grid", "method": "TRPO", "task": "grid", "naive": true, "seed": 16, "steps": 100000, "seconds": 38.52}}
+{"event": "start", "job": "eval-S-TRPO-s16", "at": "2026-12-01T03:05:20+0530"}
+{"event": "end", "job": "train-S-TRPO-s17", "returncode": 0, "timed_out": false, "seconds": 44.634, "summary": {"env_steps": 100352, "gamma": 0.99, "env_name": "naive_grid", "method": "TRPO", "task": "grid", "naive": true, "seed": 17, "steps": 100000, "seconds": 38.65}}
+{"event": "start", "job": "eval-S-TRPO-s17", "at": "2026-12-01T03:05:22+0530"}
+{"event": "end", "job": "train-S-TRPO-s18", "returncode": 0, "timed_out": false, "seconds": 44.309, "summary": {"env_steps": 100352, "gamma": 0.99, "env_name": "naive_grid", "method": "TRPO", "task": "grid", "naive": true, "seed": 18, "steps": 100000, "seconds": 38.38}}
+{"event": "start", "job": "eval-S-TRPO-s18", "at": "2026-12-01T03:05:23+0530"}
+{"event": "end", "job": "eval-S-TRPO-s16", "returncode": 0, "timed_out": false, "seconds": 30.69, "summary": {"rows": 4000, "variants": ["default", "deterministic"], "seconds": 25.04}}
+{"event": "start", "job": "train-S-TRPO-s19", "at": "2026-12-01T03:05:50+0530"}
+{"event": "end", "job": "eval-S-TRPO-s17", "returncode": 0, "timed_out": false, "seconds": 31.075, "summary": {"rows": 4000, "variants": ["default", "deterministic"], "seconds": 25.37}}
+{"event": "end", "job": "eval-S-TRPO-s18", "returncode": 0, "timed_out": false, "seconds": 31.029, "summary": {"rows": 4000, "variants": ["default", "deterministic"], "seconds": 25.47}}
+{"event": "end", "job": "train-S-TRPO-s19", "returncode": 0, "timed_out": false, "seconds": 36.541, "summary": {"env_steps": 100352, "gamma": 0.99, "env_name": "naive_grid", "method": "TRPO", "task": "grid", "naive": true, "seed": 19, "steps": 100000, "seconds": 31.1}}
+{"event": "start", "job": "eval-S-TRPO-s19", "at": "2026-12-01T03:06:27+0530"}
+{"event": "end", "job": "eval-S-TRPO-s19", "returncode": 0, "timed_out": false, "seconds": 25.372, "summary": {"rows": 4000, "variants": ["default", "deterministic"], "seconds": 20.79}}
+{"event": "end", "job": "train-dfPO-s14", "returncode": 0, "timed_out": false, "seconds": 335.789, "summary": {"env_steps": 29440, "grad_steps": 357184, "stage_losses": [0.07975395168960095, 0.06020668884969893, 0.05023855334506824, 0.043571993133211515, 0.04093533023204984, 0.03654361203899019, 0.03437135280735457, 0.03265210636244443, 0.032308051786500834, 0.032908911549560126, 0.03125532495666639, 0.032907731643752845, 0.03293010297142486, 0.032746665623461006, 0.0347904246912905, 0.05779845112494515, 0.07275881653077135, 0.08475220824476416, 0.09263949697085086, 0.09589923494310985, 0.09960419413128599], "memory_size": 6784, "task": "grid", "seed": 14, "iters_scale": 1.0, "seconds": 330.7}}
+{"event": "start", "job": "eval-dfPO-s14", "at": "2026-12-01T03:07:46+0530"}
+{"event": "end", "job": "eval-dfPO-s14", "returncode": 0, "timed_out": false, "seconds": 35.087, "summary": {"rows": 8000, "variants": ["paper", "env_clip", "proj_clip", "rate0"], "seconds": 30.97}}

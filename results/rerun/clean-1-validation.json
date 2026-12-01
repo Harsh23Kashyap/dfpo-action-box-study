@@ -1,0 +1,196 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "run": "results/rerun/clean-1",
+ "inputs": {
+  "results/rerun/clean-1/eval/S-TRPO-s10.jsonl": "224c480d00f7077ccc6f4c0481667682a9eef90a99ba608821a260759a6e396d",
+  "results/rerun/clean-1/eval/S-TRPO-s11.jsonl": "89fd73acc224d4f0cf3a6f28118f8551fbd32d315f87d9cf2e51eba9318d8ab2",
+  "results/rerun/clean-1/eval/S-TRPO-s12.jsonl": "0abc94011e809927c85bfcbeeb19cecac66d2d185627b7c686d63f33a177df8a",
+  "results/rerun/clean-1/eval/S-TRPO-s13.jsonl": "2c4e300f942b600a8194a4c8d413820be7180fb758cb83bec04f7f7df7d729e1",
+  "results/rerun/clean-1/eval/S-TRPO-s14.jsonl": "af89a947c61890dffa211a407676c1ffb49104af54facbb1faa87d5b545108f7",
+  "results/rerun/clean-1/eval/S-TRPO-s15.jsonl": "dc432d9bff14f7883e747091a6327eea31b33a81eeea29fae4e008d00f4e07e7",
+  "results/rerun/clean-1/eval/S-TRPO-s16.jsonl": "dddad18abb0822f3422bfc989ceee109c35f9d95286c4520426d4fa12d942a87",
+  "results/rerun/clean-1/eval/S-TRPO-s17.jsonl": "c64ff0ff3eae3e0cfbc2215930219b58c8ff1041ba71bcc586c5b8bb6695332d",
+  "results/rerun/clean-1/eval/S-TRPO-s18.jsonl": "32669cbb85d6c8ce16a73aed4535f2335122608afded7722c7e06f4367bb8e85",
+  "results/rerun/clean-1/eval/S-TRPO-s19.jsonl": "2ac42f0f47dcc741c89787ced7b8f79bb32260c2b1d98db4465c81e161e368a1",
+  "results/rerun/clean-1/eval/dfPO-s10.jsonl": "c1d53a8ec07bea385ab72c00be3f1f54f45ddc379f4d67516a9aec10531baa9a",
+  "results/rerun/clean-1/eval/dfPO-s11.jsonl": "26eeb526859eb836e8e1626bb985bc529856cbe915d2657bf518e383ac665b88",
+  "results/rerun/clean-1/eval/dfPO-s12.jsonl": "5dc70263ee8d05f636a28e3336ccb1eb4fdda33156d77da9caad11767172cd4d",
+  "results/rerun/clean-1/eval/dfPO-s13.jsonl": "3fb536ec8df0900873566a8709a3f05ef8b5ab7e9e0d56db129d175cc1365b0d",
+  "results/rerun/clean-1/eval/dfPO-s14.jsonl": "89ffe15ec3634d6fb28f5b1e94a5085f430e6efc2633488552c408ca212e0184",
+  "results/rerun/clean-1/summary.json": "1473cb127c2437e1c377ac54d67967ec2bcfd0bf555a038c927747c080d50dd4",
+  "results/rerun/clean-1/config.json": "bec08ce22c9cf5f070409b58528e53b650b6daa9908e98458d51856e9cf5dfc4",
+  "results/rerun/clean-1/MANIFEST.sha256": "83af20003f4b07fe220fe74987a69854d7c724e5aea142739e5b7312465ff832",
+  "PROTOCOL.md": "90a7521e1b7a79e04ce5f50ec6bc1d409573ad8ffa8a6fc88767fa35c671e2fb",
+  "results/freeze.json": "2f3b4aa234f58d7bdfd196dd39597c04a220eb8381d5b128815027a46967245b"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "t quantile and tail self-test against reference values",
+   "ok": true,
+   "detail": "largest quantile error 1.3e-15; two-sided p(t=10, df=4) = 0.000562004"
+  },
+  {
+   "name": "run directory matches MANIFEST.sha256 (every file listed, every hash equal)",
+   "ok": true,
+   "detail": "68 of 68 files match"
+  },
+  {
+   "name": "protocol seal intact (results/freeze.json covers PROTOCOL.md; every sealed file unchanged)",
+   "ok": true,
+   "detail": "25 sealed files, changed []"
+  },
+  {
+   "name": "30 receipts (15 trainings, 15 scorings), each exit 0 and not timed out",
+   "ok": true,
+   "detail": "30 receipts; failed []; missing []"
+  },
+  {
+   "name": "each scoring receipt's model sha256 equals the model file in models/",
+   "ok": true,
+   "detail": "15 of 15 scoring receipts match"
+  },
+  {
+   "name": "eval files are exactly the 15 planned (dfPO-s10..s14, S-TRPO-s10..s19)",
+   "ok": true,
+   "detail": "found 15 jsonl files; missing []; unexpected []"
+  },
+  {
+   "name": "80,000 rows in total",
+   "ok": true,
+   "detail": "80000 rows"
+  },
+  {
+   "name": "every row's method and train_seed match its file; arms are exactly the planned ones",
+   "ok": true,
+   "detail": "15 of 15 files"
+  },
+  {
+   "name": "2,000 rows per training seed and arm (5 dfPO seeds x 4 arms, 10 S-TRPO seeds x 2 arms)",
+   "ok": true,
+   "detail": "40 of 40 seed-arm cells have 2,000 rows"
+  },
+  {
+   "name": "each seed-arm cell lists the 2,000 cohort states in generation order (cohort seeds 42..479, indices 0..199)",
+   "ok": true,
+   "detail": "40 of 40 cells in order, no missing, extra or repeated state"
+  },
+  {
+   "name": "row identities: 20 steps, 21 costs, costs[0] = initial_cost, costs[20] = terminal_cost, all finite",
+   "ok": true,
+   "detail": "0 bad rows of 80,000"
+  },
+  {
+   "name": "S-TRPO actions stay inside [-1, 1] (max |a| <= 1, exceed_frac 0)",
+   "ok": true,
+   "detail": "0 S-TRPO rows outside the box"
+  },
+  {
+   "name": "same initial state in every arm and model: initial_cost identical per (state_seed, state_index) across all 40 cells",
+   "ok": true,
+   "detail": "0 rows disagree with the first row of their state; 2000 distinct states"
+  },
+  {
+   "name": "run config.json matches PROTOCOL.md (grid; dfPO 10-14; S-TRPO 10-19; no DDPG; 10 cohort seeds x 200)",
+   "ok": true,
+   "detail": "{\"cohort_seeds\": [42, 75, 105, 122, 137, 203, 381, 411, 437, 479], \"ddpg_seeds\": [], \"dfpo_seeds\": [10, 11, 12, 13, 14], \"states_per_seed\": 200, \"strpo_seeds\": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19], \"task\": \"grid\"}"
+  },
+  {
+   "name": "splits: training streams 1010-1019 disjoint from cohort and development state seeds; development slice (seed 2001, training seeds 0 and 1) disjoint from the cohort run",
+   "ok": true,
+   "detail": "training streams [1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019]; clashes []; development state seeds [2001], training seeds [0, 1]"
+  },
+  {
+   "name": "Validation scope: env_clip and paper terminal costs (and whole cost paths) equal on every state where paper exceed_frac is 0",
+   "ok": true,
+   "detail": "140 of 140 such seed-state pairs equal"
+  },
+  {
+   "name": "summary.json: every recomputed point value equals the producer's (floats within 1e-9 absolute, p-values within 1e-6 relative, counts and verdict exact)",
+   "ok": true,
+   "detail": "883 of 883 values match; largest float difference 1.6e-14"
+  },
+  {
+   "name": "summary.json: every recomputed 95% interval bound equals the producer's within 1e-5 (validator uses exact t quantiles)",
+   "ok": true,
+   "detail": "14 of 14 bounds match; largest difference 8.38e-06"
+  }
+ ],
+ "corruption_tests": [],
+ "recomputed": {
+  "primary_endpoint": 0.1948078017617612,
+  "D": 0.1948078017617612,
+  "D_ci95": [
+   0.1755356646932255,
+   0.2140799388302969
+  ],
+  "d_s": [
+   0.18441847734479225,
+   0.2098595785526791,
+   0.20210477924389503,
+   0.17294761341888862,
+   0.20470856024855105
+  ],
+  "A": 0.8941092703585971,
+  "A_ci95": [
+   0.8050241054355058,
+   0.9831944352816884
+  ],
+  "A_welch_df": 12.840775130635679,
+  "retained_share": 0.7821208120528375,
+  "discordant_states_per_seed": [
+   1948,
+   1928,
+   1952,
+   1935,
+   1945
+  ],
+  "verdict": "partial",
+  "D_over_paper_A": {
+   "paper_A": 0.424,
+   "mean": 0.45945236264566325,
+   "ci95": [
+    0.4139992091821357,
+    0.5049055161091909
+   ]
+  },
+  "strpo_fidelity_within_band": 5,
+  "strpo_fidelity_nearest_edge_distance": 0.024088430865575106,
+  "dfpo_fidelity_within_band": 5,
+  "ordering_pairs_dfpo_below_strpo": 50,
+  "paper_inside_box_states": 140,
+  "env_clip_equals_paper_where_inside": 140,
+  "proj_clip_equals_env_clip": 9997,
+  "holm_p": {
+   "proj_clip_minus_paper": 1.9179163327493552e-05,
+   "rate0_minus_paper": 3.3828036540911212e-06,
+   "strpo_deterministic_minus_default": 7.879573907749738e-05
+  },
+  "D_per_cohort_seed": {
+   "42": 0.17851327654667504,
+   "75": 0.17418470689101717,
+   "105": 0.18118906592230744,
+   "122": 0.19648370138453242,
+   "137": 0.23142844011028174,
+   "203": 0.1917571121592161,
+   "381": 0.19245632160506965,
+   "411": 0.20090962762501974,
+   "437": 0.20276099080768262,
+   "479": 0.19839477456581278
+  }
+ },
+ "differences_found": [
+  {
+   "what": "one-sample 95% t-intervals (D, proj_clip minus paper, rate0 minus paper, S-TRPO deterministic minus default)",
+   "producer": "t quantiles from a 3-decimal table: 2.776 for 4 df and 2.262 for 9 df (implied by the summary.json half-widths and listed as T975 in the producer's analysis script)",
+   "validator": "exact quantiles 2.7764451 (4 df) and 2.2621572 (9 df)",
+   "largest_bound_difference": 8.377782421797875e-06,
+   "effect": "no value stated to 3 decimals and no verdict changes; the Welch intervals (A, retained advantage) agree within 1e-9"
+  }
+ ],
+ "not_recomputed": [
+  "secondary.bootstrap_D: the producer's resampling stream is not part of the protocol, so its interval cannot be matched exactly; it is a sensitivity reading that does not enter the verdict",
+  "box-use readings per trajectory beyond the row fields (per-step actions were not logged)"
+ ]
+}

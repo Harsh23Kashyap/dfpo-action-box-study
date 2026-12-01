@@ -1,0 +1,4 @@
+{"event": "start", "job": "train-S-TRPO-s0", "at": "2026-12-01T01:28:25+0530"}
+{"event": "end", "job": "train-S-TRPO-s0", "returncode": 0, "timed_out": false, "seconds": 7.817, "summary": {"env_steps": 2048, "gamma": 0.99, "env_name": "naive_grid", "method": "TRPO", "task": "grid", "naive": true, "seed": 0, "steps": 100, "seconds": 4.31}}
+{"event": "start", "job": "eval-S-TRPO-s0", "at": "2026-12-01T01:28:33+0530"}
+{"event": "end", "job": "eval-S-TRPO-s0", "returncode": 0, "timed_out": false, "seconds": 10.654, "summary": {"rows": 400, "variants": ["default", "deterministic"], "seconds": 4.99}}

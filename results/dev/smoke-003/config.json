@@ -1,0 +1,16 @@
+{
+ "out": "results/dev/smoke-003",
+ "task": "grid",
+ "dfpo_seeds": [],
+ "trpo_seeds": [
+  0
+ ],
+ "ddpg_seeds": [],
+ "iters_scale": 1.0,
+ "sb3_steps": 100,
+ "workers": 2,
+ "state_seeds": [
+  2001
+ ],
+ "slice": "development"
+}

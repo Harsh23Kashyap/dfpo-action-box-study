@@ -1,0 +1,31 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T02:20:03+0530",
+ "files": {
+  "PROTOCOL.md": "90a7521e1b7a79e04ce5f50ec6bc1d409573ad8ffa8a6fc88767fa35c671e2fb",
+  "environment/pyproject.toml": "b33a5d235200f7cde413a7d8ac7e33a36902445279b8c22dc7b578bbb5e426ea",
+  "environment/uv.lock": "a8f1ef627fbe1c89a79ab7fc1aa863195fa3c04228575517cffa75aa9ae70d44",
+  "results/dev/run-001-power.json": "e87e172ca3ece891cee0a7f4b88fa8e7b72f66d0c972a9a932c2e54d92493c2e",
+  "results/dev/run-001-summary.json": "89809e3ce1af6865e08f7440986721037440d860c9d9a0dd8c1def511aaa3f97",
+  "scripts/analyze.py": "96325f5392e78a211ea7908286362bd54050d9a88811dc9d43eccba37d365a0c",
+  "scripts/dev_power.py": "5a11b63485148c376bd9f09b7941a5123d440cb29e1e9b76c728224bcd757b1d",
+  "scripts/run_dev.py": "05fab0103f53cd02fc5ab11427798a87c0b56d463ea8e070925e3bf5e18a8289",
+  "scripts/run_extension.py": "84b0f3e0a8ae52657f390c1d2372121361556f9610179b54514fcd741b3f9f97",
+  "scripts/runlib.py": "b4724edf076d4636a472b3df07fa7af37be58582d2a2c57aa7ce8b07af6fa537",
+  "scripts/worker.py": "eedd5f41a5601ce7500bfaa68aabe3135079c50169fa2714b3269552cca401a2",
+  "src/dfpo_upstream/arch.csv": "e0a61caa692166ccf2e5225028bc724211e91523b0e6fc01076d9c6c2d5f9db2",
+  "src/dfpo_upstream/benchmarks/arch.csv": "8732335f0857be504865cf86ef4f53ffb89f595190c1614c2cf56f24b17a3328",
+  "src/dfpo_upstream/common_nets.py": "388c34782584516c0614e256b62c4df4086a725d97e48e193f47927bac84f246",
+  "src/dfpo_upstream/envs/__init__.py": "81cc53678ee86af2a97355e62b806be08400c2fe9f354e3b9ba969482d69eb85",
+  "src/dfpo_upstream/envs/bbo.py": "0cc236e69c2f5de320876b72e92f00b98e968c9ac165fce4da20cf721e560e2a",
+  "src/dfpo_upstream/envs/grid.py": "58b62ddcbf25030eb7c84302239a4a93d61de2a900c4e597ef11112f14bd9c5f",
+  "src/dfpo_upstream/envs/surface.py": "158e7f2f8376c0ab50c87ebe00e5bb2c1f834e13902c9c0efa7cfbe2b243bb28",
+  "src/dfpo_upstream/memory.py": "35c6aa01c3276945f67ce0f9213c0565b02c00de43414021d7126d9b3c1300b5",
+  "src/dfpo_upstream/params.csv": "98018b05d0be866ee6f48fc1915f0812abbb31b2afe2395645595d7966346d26",
+  "src/dfpo_upstream/policy.py": "f837e07037b0e2814bffe30bb636b89f564d861ba75f7374c5aeb393d74c43e9",
+  "src/dfpo_upstream/query_system.py": "d37dae9fb20e2a274e45545dc6abcfd0321109301ecfc1e64799d36082dadd46",
+  "src/study/core.py": "0437fc99211ec9f42d998d6347c589e909e556803e3ae2b3a8ea72eb166f9969",
+  "tests/test_core.py": "0ff27ba05b6c44e8320c10c4e9d90536b9ef6b526ac7f1cb517c58651c83e1b8",
+  "tests/test_runners.py": "6baa8d36b789a595d628d359f8eb06d2b6c2604337c8078e441fb25a9772c4a0"
+ }
+}

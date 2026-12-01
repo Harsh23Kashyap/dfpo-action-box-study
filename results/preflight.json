@@ -1,0 +1,32 @@
+{
+ "python": "3.11.15",
+ "torch": "2.15.0",
+ "threads": 1,
+ "machine": "arm64",
+ "tasks": {
+  "surface": {
+   "env_step_ms": 0.16423104010755196,
+   "policy_call_ms": 0.23503614764194936,
+   "grad_step_ms": 6.747374665923417,
+   "dfpo_env_steps": 29440,
+   "dfpo_grad_steps": 357184,
+   "dfpo_estimate_min": 40.36347831134225,
+   "TRPO_2048_steps_s": 0.7605493330629542,
+   "CrossQ_600_steps_s": 2.659518666914664,
+   "DDPG_600_steps_s": 1.3241380830295384,
+   "TQC_600_steps_s": 3.6223066670354456
+  },
+  "grid": {
+   "env_step_ms": 0.08398843725444749,
+   "policy_call_ms": 0.08733948023291305,
+   "grad_step_ms": 0.7719444178510457,
+   "dfpo_env_steps": 29440,
+   "dfpo_grad_steps": 357184,
+   "dfpo_estimate_min": 4.679501480608931,
+   "TRPO_2048_steps_s": 0.5653916249284521,
+   "CrossQ_600_steps_s": 5.111991500016302,
+   "DDPG_600_steps_s": 1.4938247499521822,
+   "TQC_600_steps_s": 5.107123457943089
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "slug": "study-003",
+ "institution": "The University of Texas at Austin",
+ "area": "reinforcement learning and optimal control",
+ "accent": "#1f5fa8",
+ "type_pairing": "Archivo headings, labels and figures / Literata text",
+ "archetype": "headline and finding over a full-width plotted saved case, then a case bench with arm comparison and export",
+ "signature": "cost path of one real test state over the 20 steps, with a bracket gauge that draws the [-1, 1] action box and how far the carried action left it",
+ "motion": "user-started finite playback of the 20 steps as a moving step cursor; no entrance motion"
+}

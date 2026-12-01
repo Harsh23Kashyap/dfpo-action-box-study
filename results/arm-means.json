@@ -1,0 +1,129 @@
+{
+ "source": "results/extension/run-1/summary.json",
+ "arms": {
+  "S-TRPO:default": {
+   "train_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "n_states_each": [
+    2000
+   ],
+   "mean_of_seed_means": 6.871701995026493,
+   "min_seed_mean": 6.694321754957655,
+   "max_seed_mean": 7.02606711861617,
+   "between_seed_sd": 0.11231283094843005,
+   "mean_initial_cost": 7.151779097432334,
+   "mean_share_states_exceeding": 0.0,
+   "mean_max_abs_action": 1.0
+  },
+  "S-TRPO:deterministic": {
+   "train_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "n_states_each": [
+    2000
+   ],
+   "mean_of_seed_means": 6.720106834656354,
+   "min_seed_mean": 6.435952625979902,
+   "max_seed_mean": 6.9510056359386905,
+   "between_seed_sd": 0.16433043659598184,
+   "mean_initial_cost": 7.151779097432334,
+   "mean_share_states_exceeding": 0.0,
+   "mean_max_abs_action": 0.8862854839846491
+  },
+  "dfPO:env_clip": {
+   "train_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "n_states_each": [
+    2000
+   ],
+   "mean_of_seed_means": 6.172400526429662,
+   "min_seed_mean": 6.11959343086033,
+   "max_seed_mean": 6.220973982651374,
+   "between_seed_sd": 0.043190379194604486,
+   "mean_initial_cost": 7.151779097432334,
+   "mean_share_states_exceeding": 0.986,
+   "mean_max_abs_action": 3.29162370938964
+  },
+  "dfPO:paper": {
+   "train_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "n_states_each": [
+    2000
+   ],
+   "mean_of_seed_means": 5.977592724667894,
+   "min_seed_mean": 5.914884870611778,
+   "max_seed_mean": 6.036555505306565,
+   "between_seed_sd": 0.04662159690993863,
+   "mean_initial_cost": 7.151779097432334,
+   "mean_share_states_exceeding": 0.986,
+   "mean_max_abs_action": 3.287946412740186
+  },
+  "dfPO:proj_clip": {
+   "train_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "n_states_each": [
+    2000
+   ],
+   "mean_of_seed_means": 6.172401075253381,
+   "min_seed_mean": 6.11959343086033,
+   "max_seed_mean": 6.220973982651374,
+   "between_seed_sd": 0.04319011512429985,
+   "mean_initial_cost": 7.151779097432334,
+   "mean_share_states_exceeding": 0.0,
+   "mean_max_abs_action": 0.9940209242259076
+  },
+  "dfPO:rate0": {
+   "train_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "n_states_each": [
+    2000
+   ],
+   "mean_of_seed_means": 6.880932971166534,
+   "min_seed_mean": 6.867073934258842,
+   "max_seed_mean": 6.88642610663827,
+   "between_seed_sd": 0.007985554819892438,
+   "mean_initial_cost": 7.151779097432334,
+   "mean_share_states_exceeding": 0.0006000000000000001,
+   "mean_max_abs_action": 0.3218937723463015
+  }
+ }
+}

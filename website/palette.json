@@ -1,0 +1,322 @@
+{
+ "pairs": [
+  {
+   "name": "light: primary text on paper",
+   "fg": "#1c2127",
+   "bg": "#f4f5f6",
+   "kind": "text"
+  },
+  {
+   "name": "light: secondary text on paper",
+   "fg": "#454e58",
+   "bg": "#f4f5f6",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on paper",
+   "fg": "#5b646e",
+   "bg": "#f4f5f6",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent text and links on paper",
+   "fg": "#1f5fa8",
+   "bg": "#f4f5f6",
+   "kind": "text"
+  },
+  {
+   "name": "light: error text on paper",
+   "fg": "#9b2c1e",
+   "bg": "#f4f5f6",
+   "kind": "text"
+  },
+  {
+   "name": "light: dfPO as released line on paper",
+   "fg": "#1c2127",
+   "bg": "#f4f5f6",
+   "kind": "ui"
+  },
+  {
+   "name": "light: dfPO clipped line and box brackets on paper",
+   "fg": "#1f5fa8",
+   "bg": "#f4f5f6",
+   "kind": "ui"
+  },
+  {
+   "name": "light: S-TRPO line on paper",
+   "fg": "#6b737c",
+   "bg": "#f4f5f6",
+   "kind": "ui"
+  },
+  {
+   "name": "light: optional arm lines on paper",
+   "fg": "#7a828b",
+   "bg": "#f4f5f6",
+   "kind": "ui"
+  },
+  {
+   "name": "light: control border on paper",
+   "fg": "#767f88",
+   "bg": "#f4f5f6",
+   "kind": "ui"
+  },
+  {
+   "name": "light: focus ring on paper",
+   "fg": "#1f5fa8",
+   "bg": "#f4f5f6",
+   "kind": "ui"
+  },
+  {
+   "name": "light: primary text on surface",
+   "fg": "#1c2127",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light: secondary text on surface",
+   "fg": "#454e58",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on surface",
+   "fg": "#5b646e",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent text and links on surface",
+   "fg": "#1f5fa8",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light: error text on surface",
+   "fg": "#9b2c1e",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light: dfPO as released line on surface",
+   "fg": "#1c2127",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light: dfPO clipped line and box brackets on surface",
+   "fg": "#1f5fa8",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light: S-TRPO line on surface",
+   "fg": "#6b737c",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light: optional arm lines on surface",
+   "fg": "#7a828b",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light: control border on surface",
+   "fg": "#767f88",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light: focus ring on surface",
+   "fg": "#1f5fa8",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light: button text on accent",
+   "fg": "#ffffff",
+   "bg": "#1f5fa8",
+   "kind": "text"
+  },
+  {
+   "name": "light: focus ring around accent button",
+   "fg": "#1f5fa8",
+   "bg": "#f4f5f6",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: primary text on paper",
+   "fg": "#e6e9ec",
+   "bg": "#14171b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: secondary text on paper",
+   "fg": "#bcc3ca",
+   "bg": "#14171b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on paper",
+   "fg": "#9ea7b0",
+   "bg": "#14171b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent text and links on paper",
+   "fg": "#84b2ea",
+   "bg": "#14171b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: error text on paper",
+   "fg": "#f0a08f",
+   "bg": "#14171b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: dfPO as released line on paper",
+   "fg": "#e6e9ec",
+   "bg": "#14171b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: dfPO clipped line and box brackets on paper",
+   "fg": "#84b2ea",
+   "bg": "#14171b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: S-TRPO line on paper",
+   "fg": "#9ea7b0",
+   "bg": "#14171b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: optional arm lines on paper",
+   "fg": "#7f8994",
+   "bg": "#14171b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: control border on paper",
+   "fg": "#7d8792",
+   "bg": "#14171b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: focus ring on paper",
+   "fg": "#84b2ea",
+   "bg": "#14171b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: primary text on surface",
+   "fg": "#e6e9ec",
+   "bg": "#1b1f24",
+   "kind": "text"
+  },
+  {
+   "name": "dark: secondary text on surface",
+   "fg": "#bcc3ca",
+   "bg": "#1b1f24",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on surface",
+   "fg": "#9ea7b0",
+   "bg": "#1b1f24",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent text and links on surface",
+   "fg": "#84b2ea",
+   "bg": "#1b1f24",
+   "kind": "text"
+  },
+  {
+   "name": "dark: error text on surface",
+   "fg": "#f0a08f",
+   "bg": "#1b1f24",
+   "kind": "text"
+  },
+  {
+   "name": "dark: dfPO as released line on surface",
+   "fg": "#e6e9ec",
+   "bg": "#1b1f24",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: dfPO clipped line and box brackets on surface",
+   "fg": "#84b2ea",
+   "bg": "#1b1f24",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: S-TRPO line on surface",
+   "fg": "#9ea7b0",
+   "bg": "#1b1f24",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: optional arm lines on surface",
+   "fg": "#7f8994",
+   "bg": "#1b1f24",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: control border on surface",
+   "fg": "#7d8792",
+   "bg": "#1b1f24",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: focus ring on surface",
+   "fg": "#84b2ea",
+   "bg": "#1b1f24",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: button text on accent",
+   "fg": "#14171b",
+   "bg": "#84b2ea",
+   "kind": "text"
+  },
+  {
+   "name": "dark: focus ring around accent button",
+   "fg": "#84b2ea",
+   "bg": "#14171b",
+   "kind": "ui"
+  }
+ ],
+ "tokens": {
+  "light": {
+   "paper": "#f4f5f6",
+   "surface": "#ffffff",
+   "ink": "#1c2127",
+   "ink2": "#454e58",
+   "ink3": "#5b646e",
+   "accent": "#1f5fa8",
+   "on_accent": "#ffffff",
+   "strpo": "#6b737c",
+   "faint": "#7a828b",
+   "field": "#767f88",
+   "ring": "#1f5fa8",
+   "error": "#9b2c1e"
+  },
+  "dark": {
+   "paper": "#14171b",
+   "surface": "#1b1f24",
+   "ink": "#e6e9ec",
+   "ink2": "#bcc3ca",
+   "ink3": "#9ea7b0",
+   "accent": "#84b2ea",
+   "on_accent": "#14171b",
+   "strpo": "#9ea7b0",
+   "faint": "#7f8994",
+   "field": "#7d8792",
+   "ring": "#84b2ea",
+   "error": "#f0a08f"
+  }
+ }
+}

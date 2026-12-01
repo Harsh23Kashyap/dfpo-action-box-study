@@ -1,0 +1,19 @@
+{
+  "name": "dfpo-action-box-study",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "claims": "python3 build/site_claims.py",
+    "data": "python3 build/project_data.py",
+    "build": "npm run data && tsc && vite build",
+    "check": "python3 build/check_projection.py",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "5.3.0",
+    "@fontsource-variable/literata": "5.3.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

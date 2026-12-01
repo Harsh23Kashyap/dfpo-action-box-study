@@ -1,0 +1,2 @@
+queued 2026-12-01T01:24:01+0530
+cancelled at 2026-12-01T01:45:17+0530: no heavy slot within the stage time box (both slots held by other packages' jobs since 01:24); run-001 never started

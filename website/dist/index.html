@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>dfPO held to its baselines' action box</title>
+  <meta name="description" content="An independent check of how much of dfPO's grid-task advantage over S-TRPO remains when dfPO's action is clipped to the box its baselines are held to.">
+  <link rel="preload" href="/dfpo-action-box-study/assets/archivo-latin-wght-normal-E0tuGl4L.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/dfpo-action-box-study/assets/literata-latin-wght-normal-DLxlUchJ.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="/dfpo-action-box-study/assets/main-CcRIgefQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/dfpo-action-box-study/assets/style-C-5AVYV5.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <p class="site-line">An independent check of one grid-task result in Nguyen and Bajaj's dfPO paper</p>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="app">
+      <section class="first" aria-labelledby="title">
+        <div class="intro">
+          <h1 id="title">dfPO held to its baselines' action box</h1>
+          <p class="lead"><span data-claim="C5">The question: how much of dfPO's grid advantage over S-TRPO remains when the environment clips dfPO's action to the same box?</span> <span class="cid">C5</span></p>
+          <p class="gloss">The box is the range [-1, 1] that each of the action's values must stay in. Stable-Baselines3 holds every baseline to it; the released dfPO code passes its action to the simulator as it is.</p>
+          <p class="verdict">Verdict by the rule fixed before the run: <strong>partial</strong></p>
+          <p class="limit"><span data-claim="C24">Limits: the grid task only; dfPO was clipped at evaluation but never trained under the box; one S-TRPO configuration, the upstream one; and both runs used one machine and one lockfile, so nothing here has been reproduced on a second machine.</span> <span class="cid">C24</span></p>
+        </div>
+        <div class="finding">
+          <h2 class="kicker">What we found</h2>
+          <p><span data-claim="C7">Clipping dfPO's action at the environment raised its mean terminal cost by 0.195 (95% interval 0.176 to 0.214, over 5 training seeds).</span> <span class="cid">C7</span></p>
+          <p><span data-claim="C8">Without clipping, dfPO's mean terminal cost was 0.894 below S-TRPO's (Welch 95% interval 0.805 to 0.983; 5 dfPO seeds against 10 S-TRPO seeds).</span> <span class="cid">C8</span></p>
+          <p class="share"><span data-claim="C9">Clipping therefore removed 21.8% of dfPO's advantage and left 78.2% of it.</span> <span class="cid">C9</span></p>
+          <h2 class="kicker">Control</h2>
+          <p><span data-claim="C11">Clipped, dfPO's mean terminal cost (6.172) was still 0.699 below S-TRPO's (6.872), Welch 95% interval 0.612 to 0.787.</span> <span class="cid">C11</span></p>
+        </div>
+        <figure class="example" aria-labelledby="example-title">
+          <div class="example-head">
+            <h2 id="example-title" class="fig-title">One saved test state, traced over every step</h2>
+            <p class="fig-note"><span data-claim="C27">Saved example, picked by position and not by outcome: the first test state (evaluation seed 42, state 0) starts at cost 6.932. Averaged over training seeds, it ends at 5.769 for dfPO as released, 5.931 for dfPO clipped to the box and 6.609 for S-TRPO. Across the 5 dfPO seeds, the carried action peaked at 3.21 to 6.10, against the box bound of 1.</span> <span class="cid">C27</span></p>
+          </div>
+          <div class="example-body">
+            <div class="plot-wrap">
+              <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+              <div id="error" class="error" hidden>
+                <p>The saved results could not be loaded, so the plot and the case bench are empty. The text on this page does not depend on them.</p>
+                <button id="retry" type="button" class="btn">Retry</button>
+              </div>
+              <div id="example-plot" class="plot" role="img" aria-label="Cost F over the steps of the saved test state for each arm"></div>
+              <div class="playback" id="playback">
+                <button type="button" class="btn" id="play">Play the steps</button>
+                <button type="button" class="btn quiet" id="pause" disabled>Pause</button>
+                <button type="button" class="btn quiet" id="reset">Reset</button>
+                <span id="playstate" class="playstate">Not started</span>
+              </div>
+              <ul id="example-key" class="key"></ul>
+            </div>
+            <div class="side">
+              <p id="readout" class="readout" aria-live="polite"></p>
+              <div class="actions">
+                <a class="btn primary" href="#bench" id="open-bench">Open the case bench</a>
+                <button type="button" class="chip" id="toggle-more" aria-pressed="false">Show the two other arms</button>
+              </div>
+              <div class="gauge-block">
+                <h3 class="mini-title">How far the carried action left the box</h3>
+                <div id="example-gauge" class="gauge" role="img" aria-label="Peak absolute action of dfPO as released on this state, per training seed, against the box bound"></div>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="parts" aria-label="What this study did">
+        <div class="part">
+          <h2 class="part-title">Reproduced</h2>
+          <p><span data-claim="C2">This study retrained the released dfPO code (mpnguyen2/dfPO, commit 9dc65e7, MIT license) from Nguyen and Bajaj's NeurIPS 2025 paper (arXiv 2404.15617v4) with 5 new training seeds and scored it on the paper's 2,000 grid test states, 200 for each of the 10 evaluation seeds in its Table 4.</span> <span class="cid">C2</span></p>
+        </div>
+        <div class="part">
+          <h2 class="part-title">Extended and measured</h2>
+          <p>We scored the same trained dfPO models again, this time giving the simulator the action clipped to the box. We then compared the rise in terminal cost with dfPO's gap to S-TRPO.</p>
+          <p><span data-claim="C6">Before any test state was generated, the protocol, the code, the tests, the lockfile and the development results (25 files) were sealed by sha256, with 5 dfPO and 10 S-TRPO training seeds, 4 dfPO evaluation arms on the same trained models and the verdict rule fixed.</span> <span class="cid">C6</span></p>
+        </div>
+        <div class="part">
+          <h2 class="part-title">What the case bench does</h2>
+          <p><span data-claim="C28">The case bench holds all 2,000 test states: for each, the starting cost and the terminal cost of every arm and training seed (40 values), rounded to 4 decimals from the 80,000 validated rows. Its export names the source row of every value, and tools/check_case_export.py compares each one with those rows.</span> <span class="cid">C28</span></p>
+        </div>
+      </section>
+
+      <details class="panel" id="bench" open>
+        <summary><h2>Case bench</h2><span class="sum-note">Pick a test state, compare two arms, export the record</span></summary>
+        <div class="panel-body">
+          <p id="bench-wait" class="muted">The case bench appears when the saved results have loaded.</p>
+          <div id="bench-ui" hidden>
+            <p class="muted small">This view describes test states that have been seen. It is not a registered analysis. <span data-claim="C23">The test states were not generated before the seal. They have now been seen, so any new analysis of them is exploratory.</span> <span class="cid">C23</span></p>
+            <form class="bench-controls" id="bench-form">
+              <div class="field">
+                <label for="bench-seed">Evaluation seed</label>
+                <select id="bench-seed"></select>
+              </div>
+              <div class="field">
+                <label for="bench-index">State</label>
+                <div class="stepper">
+                  <button type="button" class="btn small" id="bench-prev" aria-label="Previous state">Previous</button>
+                  <input id="bench-index" type="number" inputmode="numeric" min="0" step="1">
+                  <button type="button" class="btn small" id="bench-next" aria-label="Next state">Next</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="arm-a">Arm A</label>
+                <select id="arm-a"></select>
+              </div>
+              <div class="field">
+                <label for="arm-b">Arm B</label>
+                <select id="arm-b"></select>
+              </div>
+            </form>
+            <div class="bench-grid">
+              <div class="bench-main">
+                <h3 id="case-title" class="case-title"></h3>
+                <p id="compare-summary" class="compare-summary"></p>
+                <div id="strip" class="strip" role="img" aria-label="Terminal cost of each training seed for arm A and arm B on this state"></div>
+                <div class="export-row">
+                  <button type="button" class="btn primary" id="export">Download case record</button>
+                  <p id="export-status" class="muted small" role="status" aria-live="polite"></p>
+                </div>
+              </div>
+              <div class="bench-side">
+                <h3 class="mini-title">dfPO as released on this state</h3>
+                <div id="bench-gauge" class="gauge" role="img" aria-label="Peak absolute action of dfPO as released on this state, per training seed"></div>
+                <p id="outside-note" class="muted small"></p>
+              </div>
+            </div>
+            <div class="scroll" role="region" aria-label="Source rows for this state" tabindex="0">
+              <table class="rows">
+                <caption>Every value above, with the row it came from</caption>
+                <thead><tr><th scope="col">Arm</th><th scope="col">Training seed</th><th scope="col" class="num">Terminal cost</th><th scope="col">Source row</th></tr></thead>
+                <tbody id="rows-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel" id="paper">
+        <summary id="paper-summary"><h2>What the paper did</h2><span class="sum-note">Nguyen and Bajaj, NeurIPS 2025</span></summary>
+        <div class="panel-body prose" id="paper-text">
+          <p>The paper proposes dfPO, a policy method that treats the state and the action as the position and momentum of a Hamiltonian system. It learns a score function g from the simulator's scores, one stage at a time, and each step applies the operator Id + dt * S * grad g, a discretized Hamiltonian flow (the paper's Eq. 12). For the reward used in the experiments, the momentum is the action itself. The paper proves pointwise convergence of the learned operator under Lipschitz assumptions, then compares dfPO with Stable-Baselines3 baselines on grid, surface and molecular tasks and reports a lower terminal cost on grid than every baseline it ran.</p>
+          <p><span data-claim="C29">On the grid task a state is 64 values on an 8 by 8 grid. A bicubic spline fitted to them is cut at zero into a shape, and the cost F is the shape's perimeter divided by the square root of its area. Each step adds 0.01 times the action to every value, and the declared action box is [-1, 1] for each of the 64 values.</span> <span class="cid">C29</span></p>
+          <p><span data-claim="C1">The metric is the paper's: the cost F after the last of 20 steps, averaged over the test states. Lower is better.</span> <span class="cid">C1</span></p>
+          <p><span data-claim="C4">S-TRPO, the closest baseline in the paper, acts through Stable-Baselines3's predict(), which clips every action into the box: none of its 40,000 scored trajectories left [-1, 1].</span> <span class="cid">C4</span></p>
+          <p><span data-claim="C3">In the released code the grid policy step is a + dt * (rate * a minus grad g) with rate 20 and dt 0.01 (policy.py line 24 and params.csv), which multiplies the carried action by 1.2 per step before the gradient term. The rate * a term is not in the paper's Eq. (12). In the runs here, that action left the [-1, 1] box on 9,860 of 10,000 test trajectories (5 seeds x 2,000 states).</span> <span class="cid">C3</span></p>
+        </div>
+      </details>
+
+      <h2 class="group-title">Methods and limits</h2>
+
+      <details class="panel">
+        <summary><h2>What we reproduced and how close we came</h2></summary>
+        <div class="panel-body prose">
+          <p><span data-claim="C2">This study retrained the released dfPO code (mpnguyen2/dfPO, commit 9dc65e7, MIT license) from Nguyen and Bajaj's NeurIPS 2025 paper (arXiv 2404.15617v4) with 5 new training seeds and scored it on the paper's 2,000 grid test states, 200 for each of the 10 evaluation seeds in its Table 4.</span> <span class="cid">C2</span></p>
+          <p><span data-claim="C13">On the same states the 5 retrained dfPO seed means (5.915 to 6.037) all fall within 0.30 of the paper's 6.046, while 5 of the 10 retrained S-TRPO seed means fall within 0.40 of the paper's 6.470 and the other 5 lie above that band (6.894 to 7.026).</span> <span class="cid">C13</span></p>
+          <p><span data-claim="C14">The setups differ in ways that could move S-TRPO's cost: here the training states come from a stream disjoint from the test states (upstream's first 200 training states are its seed-42 test states), and this study used explicit seeds, a laptop CPU and pinned library versions. It does not separate which of these, if any, explains the higher S-TRPO cost.</span> <span class="cid">C14</span></p>
+          <p><span data-claim="C26">S-TRPO trained on 100,352 simulator steps per seed against dfPO's 29,440, about 3.4 times as many.</span> <span class="cid">C26</span></p>
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary><h2>The clipping test, as registered</h2></summary>
+        <div class="panel-body prose">
+          <p><span data-claim="C6">Before any test state was generated, the protocol, the code, the tests, the lockfile and the development results (25 files) were sealed by sha256, with 5 dfPO and 10 S-TRPO training seeds, 4 dfPO evaluation arms on the same trained models and the verdict rule fixed.</span> <span class="cid">C6</span></p>
+          <p><span data-claim="C10">By the rule fixed before the run the verdict is partial: the hypothesis needed clipping to remove at least half of the advantage (0.447), and a tie needed the whole interval within 0.05 of zero.</span> <span class="cid">C10</span></p>
+          <p><span data-claim="C19">Clipping changed the terminal cost on 1,928 to 1,952 of the 2,000 states for each dfPO seed.</span> <span class="cid">C19</span></p>
+          <p><span data-claim="C18">The clipping effect stayed between 0.174 and 0.231 on each of the 10 sets of 200 test states.</span> <span class="cid">C18</span></p>
+          <p><span data-claim="C16">Clipping the action the policy carries forward, as well as the one the simulator receives, gave the same terminal cost as clipping only at the simulator on 9,997 of 10,000 trajectories.</span> <span class="cid">C16</span></p>
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary><h2>Readings against the paper and secondary measures</h2></summary>
+        <div class="panel-body prose">
+          <p><span data-claim="C12">Measured against the gap the paper reports (0.424, Table 4) instead of the one measured here, the clipping effect is 0.459 of that gap (95% interval 0.414 to 0.505), an interval that reaches one half.</span> <span class="cid">C12</span></p>
+          <p><span data-claim="C15">Removing the rate * a term at evaluation raised dfPO's cost by 0.903 (95% interval 0.851 to 0.956) to 6.881. The models were trained with the term, so this does not test training under Eq. (12) as printed.</span> <span class="cid">C15</span></p>
+          <p><span data-claim="C17">Scoring S-TRPO with deterministic actions instead of the upstream default lowered its cost by 0.152 (95% interval 0.101 to 0.202), so the size of dfPO's advantage depends on how the baseline is scored.</span> <span class="cid">C17</span></p>
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary><h2>Limits and what was not run</h2></summary>
+        <div class="panel-body prose">
+          <p><span data-claim="C24">Limits: the grid task only; dfPO was clipped at evaluation but never trained under the box; one S-TRPO configuration, the upstream one; and both runs used one machine and one lockfile, so nothing here has been reproduced on a second machine.</span> <span class="cid">C24</span></p>
+          <p><span data-claim="C25">Not run: the surface and molecular tasks, DDPG and the other baselines of the paper's Table 1, and a dfPO trained under the box.</span> <span class="cid">C25</span></p>
+          <p><span data-claim="C23">The test states were not generated before the seal. They have now been seen, so any new analysis of them is exploratory.</span> <span class="cid">C23</span></p>
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary><h2>Evidence and checks</h2></summary>
+        <div class="panel-body prose">
+          <p><span data-claim="C20">A validator written separately from the analysis code recomputed the verdict, both effects and their intervals from the 80,000 raw rows, passed 21 of 21 checks and rejected 10 of 10 planted corruptions. It was written by the same model family as the analysis code, so it is a separate implementation, not an independent replication.</span> <span class="cid">C20</span></p>
+          <p><span data-claim="C21">A clean rerun on the same machine reproduced all 80,000 rows bit for bit and the same verdict. Its new environment was built from the lockfile without the uv cache, and the run itself had the network off.</span> <span class="cid">C21</span></p>
+          <p><span data-claim="C22">The sealed run took 52.5 CPU minutes and 15.1 minutes of wall time on a laptop CPU, with no GPU.</span> <span class="cid">C22</span></p>
+          <p>Files behind these sentences, in the source package: <code>PROTOCOL.md</code>, <code>results/freeze.json</code>, <code>results/extension/run-1/summary.json</code>, <code>results/extension-validation.json</code>, <code>results/rerun.json</code>, <code>FINDINGS.md</code> and <code>claims.json</code>, where every claim id above lists its evidence pointers. A case record from the bench is checked with <code>python3 tools/check_case_export.py &lt;file&gt;</code>.</p>
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary><h2>Sources and licenses</h2></summary>
+        <div class="panel-body prose">
+          <p>Paper: Minh Nguyen and Chandrajit Bajaj, A Differential and Pointwise Control Approach to Reinforcement Learning, NeurIPS 2025, arXiv 2404.15617v4. Code: mpnguyen2/dfPO at commit 9dc65e7, MIT license; the files this study runs are copied unchanged, except that a commented-out block was removed from memory.py (recorded in the package).</p>
+          <p>This site: Archivo and Literata typefaces under the SIL Open Font License, built with Vite and TypeScript. The released trained models were not used.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer class="site-foot">
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of A Differential and Pointwise Control Approach to Reinforcement Learning (Nguyen and Bajaj, NeurIPS 2025); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/dfpo-action-box-study">Source and supplied research evidence</a></p></body>
+</html>

@@ -1,0 +1,465 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "The metric is the paper's: the cost F after the last of 20 steps, averaged over the test states. Lower is better.",
+   "label": "locally frozen",
+   "evidence": [
+    "BASELINE_FIDELITY.md#Reported",
+    "PROTOCOL.md#Primary endpoint"
+   ],
+   "display_values": [
+    "20"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "This study retrained the released dfPO code (mpnguyen2/dfPO, commit 9dc65e7, MIT license) from Nguyen and Bajaj's NeurIPS 2025 paper (arXiv 2404.15617v4) with 5 new training seeds and scored it on the paper's 2,000 grid test states, 200 for each of the 10 evaluation seeds in its Table 4.",
+   "label": "clean rerun",
+   "evidence": [
+    "SOURCES.md#Chosen paper and its code",
+    "PROTOCOL.md#Evaluation cohort",
+    "results/extension/run-1/config.json#/cohort_seeds",
+    "results/extension/run-1/config.json#/dfpo_seeds",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "2025",
+    "2404",
+    "5",
+    "2,000",
+    "200",
+    "10",
+    "4"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "In the released code the grid policy step is a + dt * (rate * a minus grad g) with rate 20 and dt 0.01 (policy.py line 24 and params.csv), which multiplies the carried action by 1.2 per step before the gradient term. The rate * a term is not in the paper's Eq. (12). In the runs here, that action left the [-1, 1] box on 9,860 of 10,000 test trajectories (5 seeds x 2,000 states).",
+   "label": "clean rerun",
+   "evidence": [
+    "src/dfpo_upstream/policy.py#L24",
+    "src/dfpo_upstream/params.csv",
+    "GAP.md#Weakness",
+    "results/extension-validation.json#/recomputed/paper_inside_box_states",
+    "results/rerun.json#/details/rows/rows_bitwise_equal"
+   ],
+   "display_values": [
+    "20",
+    "0.01",
+    "24",
+    "1.2",
+    "12",
+    "1",
+    "9,860",
+    "10,000",
+    "5",
+    "2,000"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "S-TRPO, the closest baseline in the paper, acts through Stable-Baselines3's predict(), which clips every action into the box: none of its 40,000 scored trajectories left [-1, 1].",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "GAP.md#Weakness",
+    "PROTOCOL.md#Control",
+    "results/extension-validation.json#/checks/12/detail"
+   ],
+   "display_values": [
+    "40,000",
+    "1"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The question: how much of dfPO's grid advantage over S-TRPO remains when the environment clips dfPO's action to the same box?",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Question",
+    "results/freeze.json#/sealed_at"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C6",
+   "text": "Before any test state was generated, the protocol, the code, the tests, the lockfile and the development results (25 files) were sealed by sha256, with 5 dfPO and 10 S-TRPO training seeds, 4 dfPO evaluation arms on the same trained models and the verdict rule fixed.",
+   "label": "locally frozen",
+   "evidence": [
+    "results/freeze.json#/files",
+    "results/exposure-ledger.md#After the seal",
+    "PROTOCOL.md#Methods",
+    "PROTOCOL.md#Primary endpoint"
+   ],
+   "display_values": [
+    "25",
+    "5",
+    "10",
+    "4"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Clipping dfPO's action at the environment raised its mean terminal cost by 0.195 (95% interval 0.176 to 0.214, over 5 training seeds).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/summary.json#/primary/D",
+    "results/extension/run-1/summary.json#/primary/D_ci95",
+    "results/extension-validation.json#/recomputed/D",
+    "results/extension-validation.json#/recomputed/D_ci95",
+    "results/rerun.json#/details/primary_abs_differences/D"
+   ],
+   "display_values": [
+    "0.195",
+    "95%",
+    "0.176",
+    "0.214",
+    "5"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Without clipping, dfPO's mean terminal cost was 0.894 below S-TRPO's (Welch 95% interval 0.805 to 0.983; 5 dfPO seeds against 10 S-TRPO seeds).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/summary.json#/primary/A",
+    "results/extension/run-1/summary.json#/primary/A_ci95",
+    "results/extension-validation.json#/recomputed/A",
+    "results/extension-validation.json#/recomputed/A_ci95",
+    "results/rerun.json#/details/primary_abs_differences/A"
+   ],
+   "display_values": [
+    "0.894",
+    "95%",
+    "0.805",
+    "0.983",
+    "5",
+    "10"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Clipping therefore removed 21.8% of dfPO's advantage and left 78.2% of it.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/summary.json#/primary/retained_share",
+    "results/extension-validation.json#/recomputed/retained_share"
+   ],
+   "display_values": [
+    "21.8%",
+    "78.2%"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "By the rule fixed before the run the verdict is partial: the hypothesis needed clipping to remove at least half of the advantage (0.447), and a tie needed the whole interval within 0.05 of zero.",
+   "label": "clean rerun",
+   "evidence": [
+    "PROTOCOL.md#Primary endpoint",
+    "results/extension/run-1/summary.json#/primary/verdict",
+    "results/extension-validation.json#/recomputed/verdict",
+    "results/rerun.json#/details/verdicts"
+   ],
+   "display_values": [
+    "0.447",
+    "0.05"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Clipped, dfPO's mean terminal cost (6.172) was still 0.699 below S-TRPO's (6.872), Welch 95% interval 0.612 to 0.787.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/summary.json#/secondary/retained_advantage_vs_strpo",
+    "results/arm-means.json#/arms/dfPO:env_clip/mean_of_seed_means",
+    "results/arm-means.json#/arms/S-TRPO:default/mean_of_seed_means"
+   ],
+   "display_values": [
+    "6.172",
+    "0.699",
+    "6.872",
+    "95%",
+    "0.612",
+    "0.787"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Measured against the gap the paper reports (0.424, Table 4) instead of the one measured here, the clipping effect is 0.459 of that gap (95% interval 0.414 to 0.505), an interval that reaches one half.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/summary.json#/secondary/D_over_paper_A",
+    "results/extension-validation.json#/recomputed/D_over_paper_A",
+    "BASELINE_FIDELITY.md#Reported"
+   ],
+   "display_values": [
+    "0.424",
+    "4",
+    "0.459",
+    "95%",
+    "0.414",
+    "0.505"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "On the same states the 5 retrained dfPO seed means (5.915 to 6.037) all fall within 0.30 of the paper's 6.046, while 5 of the 10 retrained S-TRPO seed means fall within 0.40 of the paper's 6.470 and the other 5 lie above that band (6.894 to 7.026).",
+   "label": "clean rerun",
+   "evidence": [
+    "BASELINE_FIDELITY.md#Verdict",
+    "results/extension-validation.json#/recomputed/dfpo_fidelity_within_band",
+    "results/extension-validation.json#/recomputed/strpo_fidelity_within_band",
+    "results/extension/run-1/summary.json#/secondary/strpo_fidelity/seed_means",
+    "results/arm-means.json#/arms/dfPO:paper/min_seed_mean",
+    "results/arm-means.json#/arms/dfPO:paper/max_seed_mean"
+   ],
+   "display_values": [
+    "5",
+    "5.915",
+    "6.037",
+    "0.30",
+    "6.046",
+    "10",
+    "0.40",
+    "6.470",
+    "6.894",
+    "7.026"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "The setups differ in ways that could move S-TRPO's cost: here the training states come from a stream disjoint from the test states (upstream's first 200 training states are its seed-42 test states), and this study used explicit seeds, a laptop CPU and pinned library versions. It does not separate which of these, if any, explains the higher S-TRPO cost.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Evaluation cohort",
+    "BASELINE_FIDELITY.md#Ours",
+    "BASELINE_FIDELITY.md#Verdict",
+    "environment/uv.lock"
+   ],
+   "display_values": [
+    "200"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Removing the rate * a term at evaluation raised dfPO's cost by 0.903 (95% interval 0.851 to 0.956) to 6.881. The models were trained with the term, so this does not test training under Eq. (12) as printed.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/summary.json#/secondary/rate0_minus_paper",
+    "results/arm-means.json#/arms/dfPO:rate0/mean_of_seed_means",
+    "PROTOCOL.md#Methods"
+   ],
+   "display_values": [
+    "0.903",
+    "95%",
+    "0.851",
+    "0.956",
+    "6.881",
+    "12"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "Clipping the action the policy carries forward, as well as the one the simulator receives, gave the same terminal cost as clipping only at the simulator on 9,997 of 10,000 trajectories.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/proj_clip_equals_env_clip",
+    "results/extension/run-1/summary.json#/secondary/proj_clip_minus_paper"
+   ],
+   "display_values": [
+    "9,997",
+    "10,000"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "Scoring S-TRPO with deterministic actions instead of the upstream default lowered its cost by 0.152 (95% interval 0.101 to 0.202), so the size of dfPO's advantage depends on how the baseline is scored.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/summary.json#/secondary/strpo_deterministic_minus_default"
+   ],
+   "display_values": [
+    "0.152",
+    "95%",
+    "0.101",
+    "0.202"
+   ]
+  },
+  {
+   "id": "C18",
+   "text": "The clipping effect stayed between 0.174 and 0.231 on each of the 10 sets of 200 test states.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/D_per_cohort_seed"
+   ],
+   "display_values": [
+    "0.174",
+    "0.231",
+    "10",
+    "200"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "Clipping changed the terminal cost on 1,928 to 1,952 of the 2,000 states for each dfPO seed.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/summary.json#/primary/binding_states_per_seed",
+    "results/extension-validation.json#/recomputed/discordant_states_per_seed"
+   ],
+   "display_values": [
+    "1,928",
+    "1,952",
+    "2,000"
+   ]
+  },
+  {
+   "id": "C20",
+   "text": "A validator written separately from the analysis code recomputed the verdict, both effects and their intervals from the 80,000 raw rows, passed 21 of 21 checks and rejected 10 of 10 planted corruptions. It was written by the same model family as the analysis code, so it is a separate implementation, not an independent replication.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests",
+    "validate/validate_extension.py"
+   ],
+   "display_values": [
+    "80,000",
+    "21",
+    "10"
+   ]
+  },
+  {
+   "id": "C21",
+   "text": "A clean rerun on the same machine reproduced all 80,000 rows bit for bit and the same verdict. Its new environment was built from the lockfile without the uv cache, and the run itself had the network off.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/details/rows/rows_bitwise_equal",
+    "results/rerun.json#/details/verdicts",
+    "results/rerun.json#/environment"
+   ],
+   "display_values": [
+    "80,000"
+   ]
+  },
+  {
+   "id": "C22",
+   "text": "The sealed run took 52.5 CPU minutes and 15.1 minutes of wall time on a laptop CPU, with no GPU.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/RUNS.md#run-1",
+    "results/extension/run-1/receipts"
+   ],
+   "display_values": [
+    "52.5",
+    "15.1"
+   ]
+  },
+  {
+   "id": "C23",
+   "text": "The test states were not generated before the seal. They have now been seen, so any new analysis of them is exploratory.",
+   "label": "locally frozen",
+   "evidence": [
+    "results/exposure-ledger.md#After the seal"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C24",
+   "text": "Limits: the grid task only; dfPO was clipped at evaluation but never trained under the box; one S-TRPO configuration, the upstream one; and both runs used one machine and one lockfile, so nothing here has been reproduced on a second machine.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md#Unrun",
+    "results/rerun.json#/environment"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C25",
+   "text": "Not run: the surface and molecular tasks, DDPG and the other baselines of the paper's Table 1, and a dfPO trained under the box.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md#Unrun"
+   ],
+   "display_values": [
+    "1"
+   ]
+  },
+  {
+   "id": "C26",
+   "text": "S-TRPO trained on 100,352 simulator steps per seed against dfPO's 29,440, about 3.4 times as many.",
+   "label": "actual local execution",
+   "evidence": [
+    "PROTOCOL.md#Control",
+    "BASELINE_FIDELITY.md#Verdict",
+    "GAP.md#Weakness"
+   ],
+   "display_values": [
+    "100,352",
+    "29,440",
+    "3.4"
+   ]
+  },
+  {
+   "id": "C27",
+   "text": "Saved example, picked by position and not by outcome: the first test state (evaluation seed 42, state 0) starts at cost 6.932. Averaged over training seeds, it ends at 5.769 for dfPO as released, 5.931 for dfPO clipped to the box and 6.609 for S-TRPO. Across the 5 dfPO seeds, the carried action peaked at 3.21 to 6.10, against the box bound of 1.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/eval/dfPO-s10.jsonl#L1",
+    "results/extension/run-1/eval/dfPO-s10.jsonl#L2001",
+    "results/extension/run-1/eval/S-TRPO-s10.jsonl#L1",
+    "results/extension-validation.json#/passed",
+    "results/rerun.json#/matched",
+    "website/build/site_claims.py"
+   ],
+   "display_values": [
+    "42",
+    "0",
+    "6.932",
+    "5.769",
+    "5.931",
+    "6.609",
+    "5",
+    "3.21",
+    "6.10",
+    "1"
+   ]
+  },
+  {
+   "id": "C28",
+   "text": "The case bench holds all 2,000 test states: for each, the starting cost and the terminal cost of every arm and training seed (40 values), rounded to 4 decimals from the 80,000 validated rows. Its export names the source row of every value, and tools/check_case_export.py compares each one with those rows.",
+   "label": "locally QA checked",
+   "evidence": [
+    "website/build/project_data.py",
+    "website/build/check_projection.py",
+    "tools/check_case_export.py",
+    "results/extension-validation.json#/passed",
+    "results/rerun.json#/details/rows/rows_bitwise_equal"
+   ],
+   "display_values": [
+    "2,000",
+    "40",
+    "4",
+    "80,000"
+   ]
+  },
+  {
+   "id": "C29",
+   "text": "On the grid task a state is 64 values on an 8 by 8 grid. A bicubic spline fitted to them is cut at zero into a shape, and the cost F is the shape's perimeter divided by the square root of its area. Each step adds 0.01 times the action to every value, and the declared action box is [-1, 1] for each of the 64 values.",
+   "label": "locally frozen",
+   "evidence": [
+    "src/dfpo_upstream/envs/grid.py",
+    "GAP.md#Demonstrated"
+   ],
+   "display_values": [
+    "64",
+    "8",
+    "8",
+    "0.01",
+    "1",
+    "64"
+   ]
+  }
+ ]
+}

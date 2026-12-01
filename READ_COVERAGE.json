@@ -1,0 +1,163 @@
+{
+ "paper": {
+  "title": "A Differential and Pointwise Control Approach to Reinforcement Learning",
+  "version": "arXiv 2404.15617v4",
+  "url": "https://arxiv.org/abs/2404.15617v4",
+  "pdf_sha256": "1ba32bf79090e23f2fa0d81c71161c76480f0c47e1e0512910dd86c8e7f6bc68"
+ },
+ "pages_total": 33,
+ "pages_read": 33,
+ "read_method": "All 33 pages read from pdftotext output (main text pages 1 to 10, references 11 to 13, appendix 14 to 26, NeurIPS checklist 27 to 33). Pages 5 (Algorithm 1) and 8 (Figure 1, Table 1) also inspected as rendered images; Figure 1 re-rendered at 300 dpi.",
+ "figures_total": 1,
+ "figures_inspected": [
+  "Figure 1, page 8: panels (a) surface modeling, (b) grid-based modeling, (c) molecular dynamics; inspected as a 300 dpi image"
+ ],
+ "tables_total": 8,
+ "code": {
+  "repo": "https://github.com/mpnguyen2/dfPO",
+  "commit": "9dc65e7d253bd99abe48f3bdff5268b50a40dbff",
+  "license": "MIT",
+  "lines_read_total": 2282,
+  "files_read": [
+   {
+    "path": "train.py",
+    "lines": 85
+   },
+   {
+    "path": "policy.py",
+    "lines": 30
+   },
+   {
+    "path": "memory.py",
+    "lines": 91
+   },
+   {
+    "path": "query_system.py",
+    "lines": 46
+   },
+   {
+    "path": "common_nets.py",
+    "lines": 124
+   },
+   {
+    "path": "utils.py",
+    "lines": 167
+   },
+   {
+    "path": "test.py",
+    "lines": 66
+   },
+   {
+    "path": "benchmarks_run.py",
+    "lines": 179
+   },
+   {
+    "path": "envs/__init__.py",
+    "lines": 3
+   },
+   {
+    "path": "envs/bbo.py",
+    "lines": 47
+   },
+   {
+    "path": "envs/surface.py",
+    "lines": 157
+   },
+   {
+    "path": "envs/grid.py",
+    "lines": 108
+   },
+   {
+    "path": "envs/molecule.py",
+    "lines": 80
+   },
+   {
+    "path": "benchmarks/train_benchmarks.py",
+    "lines": 47
+   },
+   {
+    "path": "benchmarks/sb3_utils.py",
+    "lines": 100
+   },
+   {
+    "path": "params.csv",
+    "lines": 4
+   },
+   {
+    "path": "arch.csv",
+    "lines": 4
+   },
+   {
+    "path": "benchmarks/arch.csv",
+    "lines": 7
+   },
+   {
+    "path": "requirements.txt",
+    "lines": 14
+   },
+   {
+    "path": "README.md",
+    "lines": 115
+   },
+   {
+    "path": "LICENSE.md",
+    "lines": 21
+   },
+   {
+    "path": "main.ipynb",
+    "lines": 508
+   },
+   {
+    "path": "analysis.ipynb",
+    "lines": 251
+   },
+   {
+    "path": "output/benchmarks.csv",
+    "lines": 14
+   },
+   {
+    "path": "output/benchmarks_stat_analysis.csv",
+    "lines": 14
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": ".gitignore",
+   "reason": "ignore rules only (143 lines), no logic"
+  },
+  {
+   "path": "output/*.png and output/stat_analysis/*.png",
+   "reason": "6 plot images of released results; the same plots appear as Figure 1 of the paper, which was inspected"
+  },
+  {
+   "path": "models/ and benchmarks/models/",
+   "reason": "not in the repository; hosted on Dropbox with no stated license; not downloaded in this stage"
+  },
+  {
+   "path": "envs/molecule.py task",
+   "reason": "file read, but the molecular-dynamics task is out of scope: it needs PyRosetta, which is not on PyPI and is covered by the Rosetta Software License"
+  },
+  {
+   "path": "stable-baselines3, sb3-contrib, gymnasium, shapely, scipy, opencv-python, pygame sources",
+   "reason": "third-party libraries the code imports; not read in this stage. The Stable-Baselines3 predict() default is to be confirmed against the pinned version in the baseline stage"
+  },
+  {
+   "path": "main.ipynb and analysis.ipynb outputs beyond the last 600 characters per cell",
+   "reason": "long training logs; code cells read in full"
+  }
+ ],
+ "open_questions": [
+  "Loss: Algorithm 1 step 6 says smooth L1 loss; train.py line 14 uses torch.nn.L1Loss. Which loss produced Table 1?",
+  "Update rule: policy.py line 24 sets the new action to a + step_size * (rate * a - dg/ds), with rate 0.9 (surface), 20 (grid) and 50 (molecule) from params.csv. Equation (12) has no rate term, and the network input is the state only (utils.py line 89, input_dim = state_dim) rather than x = (s, p).",
+  "Reward shaping: envs/bbo.py line 39 multiplies by 1/discount**2 with discount = gamma**k, a factor gamma**(-2k); Section 4.2 and Appendix C.1 give beta**(-t) with gamma = beta**dt, a factor gamma**(-k).",
+  "Seeds: benchmarks_run.py loads one trained model per algorithm and task (model paths carry no seed, line 66 and utils.py line 100). The 10 seeds behind Table 4 change only the 200 test initial states, so training-seed variance is not measured.",
+  "Baseline evaluation: test.py line 27 calls model.predict(obs) with no deterministic argument. If the pinned Stable-Baselines3 keeps deterministic=False as the default, baselines are scored with sampled actions while dfPO is deterministic.",
+  "Significance test: analysis.ipynb cell 4 draws 10 normal samples per method from the reported mean and std (np.random.seed(42)) and runs Welch's t-test on those draws; Appendix C.2 says the tests use seed-level means.",
+  "Figure 1: the caption says evaluation costs over episodes; the x-axis label is Timestamp, and utils.py plots cost against the normalized step inside test trajectories (np.linspace(0, 1, 21) for surface and grid).",
+  "Sample budget: by my reading, dfPO training on surface samples 128 trajectories at each of 21 stages with stage+1 steps (query_system.py line 21), capped at 20, which is 29,440 environment steps, against 100,000 steps and 5,000 episodes in Table 3. To confirm by counting env.step calls in a run.",
+  "DDPG: benchmarks/train_benchmarks.py trains TQC, CrossQ, TRPO, PPO and SAC only, so the released scripts do not regenerate the DDPG models used in Table 1. sb3_utils.py builds DDPG and TQC without the gamma and learning rate passed to the other methods.",
+  "Stage schedule: main.ipynb trains surface and grid with warm_up_threshold=15 of 21 stages and k = min(stage//2, stage-1) previous-policy labels (train.py line 70); Algorithm 1 step 5 uses steps 1 to k-2. Which schedule does Theorem 3.2 assume in practice?",
+  "Released results: output/benchmarks_stat_analysis.csv reports DDPG on molecular dynamics as 68.203 ± 0.000; Table 4 prints 68.203 ± 0.001."
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "run": "results/dev/run-001",
+ "n_rows": 2400,
+ "dfpo_paper_seed_means": [
+  5.909019943881755,
+  6.005408189608107
+ ],
+ "dfpo_env_clip_seed_means": [
+  6.094839673081445,
+  6.159271081496552
+ ],
+ "strpo_seed_means": [
+  6.979029687416787,
+  6.625021427305592
+ ],
+ "ddpg_seed_means": [],
+ "ordering_dfpo_below_strpo_all_pairs": true,
+ "ordering_dfpo_below_ddpg_all_pairs": false,
+ "d_per_seed": [
+  0.1858197291996976,
+  0.1538628918884484
+ ],
+ "d_state_se_per_seed": [
+  0.022484352017057042,
+  0.01618428253897289
+ ],
+ "discordant_states_per_seed": [
+  191,
+  194
+ ],
+ "states_per_seed": [
+  200,
+  200
+ ],
+ "share_trajectories_leaving_box": {
+  "S-TRPO:default:s0": 0.0,
+  "S-TRPO:default:s1": 0.0,
+  "S-TRPO:deterministic:s0": 0.0,
+  "S-TRPO:deterministic:s1": 0.0,
+  "dfPO:env_clip:s0": 0.98,
+  "dfPO:env_clip:s1": 0.985,
+  "dfPO:paper:s0": 0.98,
+  "dfPO:paper:s1": 0.985,
+  "dfPO:proj_clip:s0": 0.0,
+  "dfPO:proj_clip:s1": 0.0,
+  "dfPO:rate0:s0": 0.0,
+  "dfPO:rate0:s1": 0.0
+ },
+ "mean_max_abs_action": {
+  "S-TRPO:default:s0": 1.0,
+  "S-TRPO:default:s1": 1.0,
+  "S-TRPO:deterministic:s0": 0.9123725736141205,
+  "S-TRPO:deterministic:s1": 0.9883407053351402,
+  "dfPO:env_clip:s0": 3.2151821945416397,
+  "dfPO:env_clip:s1": 3.1492178358723617,
+  "dfPO:paper:s0": 3.2105234128181928,
+  "dfPO:paper:s1": 3.1516723893678886,
+  "dfPO:proj_clip:s0": 0.9935853649383247,
+  "dfPO:proj_clip:s1": 0.9932442084537398,
+  "dfPO:rate0:s0": 0.3069414495583623,
+  "dfPO:rate0:s1": 0.30798446448268385
+ },
+ "sd_d_between_seeds": 0.02259689636805959,
+ "projected_D_halfwidth_k5": 0.02805325461879404,
+ "mde_D_k5_power80": 0.03756230320396855,
+ "A_dev": 0.8448114906162587,
+ "projected_A_halfwidth": 0.1860796494739562
+}

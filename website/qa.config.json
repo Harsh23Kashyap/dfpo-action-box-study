@@ -1,0 +1,22 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "loadingSelector": "[aria-busy='true']",
+  "storageKeys": ["study003-bench"],
+  "expand": ["details"],
+  "steps": [
+    {"name": "pick evaluation seed and state", "actions": [{"select": ["#bench-seed", "203"]}, {"fill": ["#bench-index", "57"]}, {"press": "Enter"}, {"wait": 150}], "expect": [{"text": ["#case-title", "Evaluation seed 203, state 57"]}, {"count": ["#rows-body tr", 10]}]},
+    {"name": "next state", "actions": [{"click": "#bench-next"}, {"wait": 100}], "expect": [{"text": ["#case-title", "state 58"]}]},
+    {"name": "compare with S-TRPO", "actions": [{"select": ["#arm-b", "S-TRPO:default"]}, {"wait": 100}], "expect": [{"text": ["#compare-summary", "Not paired"]}, {"count": ["#rows-body tr", 15]}]},
+    {"name": "show the other arms", "actions": [{"click": "#toggle-more"}, {"wait": 100}], "expect": [{"count": ["#example-key li", 5]}, {"text": ["#toggle-more", "Hide"]}]},
+    {"name": "play and pause the steps", "actions": [{"click": "#play"}, {"wait": 700}, {"click": "#pause"}], "expect": [{"text": ["#playstate", "Paused"]}, {"text": ["#readout", "Step [1-9]"]}]},
+    {"name": "open what the paper did", "actions": [{"click": "#paper-summary"}], "expect": [{"visible": "#paper-text"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"text": ["#readout", "Step 20 of 20"]}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "Paused"]}]},
+  "colorSchemes": ["light", "dark"],
+  "export": {"before": [{"select": ["#bench-seed", "105"]}, {"fill": ["#bench-index", "3"]}, {"press": "Enter"}, {"select": ["#arm-a", "dfPO:paper"]}, {"select": ["#arm-b", "dfPO:env_clip"]}], "trigger": "#export", "checker": "python3 tools/check_case_export.py {file} --selftest"},
+  "notFoundSelector": "main",
+  "minTabStops": 8
+}
